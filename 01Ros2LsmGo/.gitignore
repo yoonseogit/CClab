@@ -1,0 +1,17 @@
+# ROS2 / colcon build artifacts
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Go / eBPF generated artifacts
+monitor/ros2-lsm-monitor
+monitor/vmlinux.h
+monitor/*.o
+monitor/bpf_bpf*.go
+
+# Local editor and OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
