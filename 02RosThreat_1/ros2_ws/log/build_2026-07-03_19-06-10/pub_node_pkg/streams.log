@@ -1,0 +1,49 @@
+[0.010s] Invoking command in '/home/cclab/00CClab/02RosThreat_1/ros2_ws/build/pub_node_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/cclab/00CClab/02RosThreat_1/ros2_ws/src/pub_node_pkg -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg
+[0.022s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.222s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.229s] -- Found rclcpp: 28.1.21 (/opt/ros/jazzy/share/rclcpp/cmake)
+[0.256s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.266s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.277s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.291s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.354s] -- Found rmw_implementation_cmake: 7.3.3 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.356s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.419s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.488s] -- Found std_msgs: 5.3.8 (/opt/ros/jazzy/share/std_msgs/cmake)
+[0.502s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[0.597s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[0.597s] -- Configured cppcheck include dirs: 
+[0.597s] -- Configured cppcheck exclude dirs and/or files: 
+[0.597s] -- Added test 'lint_cmake' to check CMake code style
+[0.598s] -- Added test 'uncrustify' to check C / C++ code style
+[0.598s] -- Configured uncrustify additional arguments: 
+[0.599s] -- Added test 'xmllint' to check XML markup files
+[0.600s] -- Configuring done (0.6s)
+[0.611s] -- Generating done (0.0s)
+[0.614s] -- Build files have been written to: /home/cclab/00CClab/02RosThreat_1/ros2_ws/build/pub_node_pkg
+[0.622s] Invoked command in '/home/cclab/00CClab/02RosThreat_1/ros2_ws/build/pub_node_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/cclab/00CClab/02RosThreat_1/ros2_ws/src/pub_node_pkg -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg
+[0.623s] Invoking command in '/home/cclab/00CClab/02RosThreat_1/ros2_ws/build/pub_node_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/cclab/00CClab/02RosThreat_1/ros2_ws/build/pub_node_pkg -- -j8 -l8
+[0.667s] [ 50%] [32mBuilding CXX object CMakeFiles/pub_node.dir/src/pub_node.cpp.o[0m
+[5.279s] [100%] [32m[1mLinking CXX executable pub_node[0m
+[5.540s] [100%] Built target pub_node
+[5.549s] Invoked command in '/home/cclab/00CClab/02RosThreat_1/ros2_ws/build/pub_node_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/cclab/00CClab/02RosThreat_1/ros2_ws/build/pub_node_pkg -- -j8 -l8
+[5.558s] Invoking command in '/home/cclab/00CClab/02RosThreat_1/ros2_ws/build/pub_node_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/cclab/00CClab/02RosThreat_1/ros2_ws/build/pub_node_pkg
+[5.565s] -- Install configuration: ""
+[5.565s] -- Execute custom install script
+[5.565s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/lib/pub_node_pkg/pub_node
+[5.573s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/ament_index/resource_index/package_run_dependencies/pub_node_pkg
+[5.580s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/ament_index/resource_index/parent_prefix_path/pub_node_pkg
+[5.588s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/pub_node_pkg/environment/ament_prefix_path.sh
+[5.595s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/pub_node_pkg/environment/ament_prefix_path.dsv
+[5.602s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/pub_node_pkg/environment/path.sh
+[5.609s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/pub_node_pkg/environment/path.dsv
+[5.616s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/pub_node_pkg/local_setup.bash
+[5.623s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/pub_node_pkg/local_setup.sh
+[5.631s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/pub_node_pkg/local_setup.zsh
+[5.638s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/pub_node_pkg/local_setup.dsv
+[5.645s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/pub_node_pkg/package.dsv
+[5.653s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/ament_index/resource_index/packages/pub_node_pkg
+[5.660s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/pub_node_pkg/cmake/pub_node_pkgConfig.cmake
+[5.667s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/pub_node_pkg/cmake/pub_node_pkgConfig-version.cmake
+[5.675s] -- Symlinking: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/pub_node_pkg/share/pub_node_pkg/package.xml
+[5.684s] Invoked command in '/home/cclab/00CClab/02RosThreat_1/ros2_ws/build/pub_node_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/cclab/00CClab/02RosThreat_1/ros2_ws/build/pub_node_pkg

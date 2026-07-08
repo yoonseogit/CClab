@@ -1,0 +1,1 @@
+/home/cclab/00CClab/02RosThreat_1/ros2_ws/build/pub_node_pkg/ament_cmake_environment_hooks/local_setup.sh

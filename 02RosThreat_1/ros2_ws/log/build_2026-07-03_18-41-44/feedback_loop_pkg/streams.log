@@ -1,0 +1,47 @@
+[0.016s] Invoking command in '/home/cclab/00CClab/02RosThreat_1/ros2_ws/build/feedback_loop_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/cclab/00CClab/02RosThreat_1/ros2_ws/src/feedback_loop_pkg -DCMAKE_INSTALL_PREFIX=/home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg
+[0.390s] -- The C compiler identification is GNU 13.3.0
+[0.740s] -- The CXX compiler identification is GNU 13.3.0
+[0.786s] -- Detecting C compiler ABI info
+[0.883s] -- Detecting C compiler ABI info - done
+[0.891s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.892s] -- Detecting C compile features
+[0.893s] -- Detecting C compile features - done
+[0.902s] -- Detecting CXX compiler ABI info
+[0.991s] -- Detecting CXX compiler ABI info - done
+[0.999s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.999s] -- Detecting CXX compile features
+[1.000s] -- Detecting CXX compile features - done
+[1.041s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[1.234s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[1.398s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[1.558s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[1.558s] -- Configured cppcheck include dirs: 
+[1.558s] -- Configured cppcheck exclude dirs and/or files: 
+[1.559s] -- Added test 'lint_cmake' to check CMake code style
+[1.560s] -- Added test 'uncrustify' to check C / C++ code style
+[1.560s] -- Configured uncrustify additional arguments: 
+[1.561s] -- Added test 'xmllint' to check XML markup files
+[1.563s] -- Configuring done (1.3s)
+[1.566s] -- Generating done (0.0s)
+[1.568s] -- Build files have been written to: /home/cclab/00CClab/02RosThreat_1/ros2_ws/build/feedback_loop_pkg
+[1.573s] Invoked command in '/home/cclab/00CClab/02RosThreat_1/ros2_ws/build/feedback_loop_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/cclab/00CClab/02RosThreat_1/ros2_ws/src/feedback_loop_pkg -DCMAKE_INSTALL_PREFIX=/home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg
+[1.574s] Invoking command in '/home/cclab/00CClab/02RosThreat_1/ros2_ws/build/feedback_loop_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/cclab/00CClab/02RosThreat_1/ros2_ws/build/feedback_loop_pkg -- -j8 -l8
+[1.608s] Invoked command in '/home/cclab/00CClab/02RosThreat_1/ros2_ws/build/feedback_loop_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/cclab/00CClab/02RosThreat_1/ros2_ws/build/feedback_loop_pkg -- -j8 -l8
+[1.616s] Invoking command in '/home/cclab/00CClab/02RosThreat_1/ros2_ws/build/feedback_loop_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/cclab/00CClab/02RosThreat_1/ros2_ws/build/feedback_loop_pkg
+[1.622s] -- Install configuration: ""
+[1.622s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/ament_index/resource_index/package_run_dependencies/feedback_loop_pkg
+[1.622s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/ament_index/resource_index/parent_prefix_path/feedback_loop_pkg
+[1.623s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/feedback_loop_pkg/environment/ament_prefix_path.sh
+[1.623s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/feedback_loop_pkg/environment/ament_prefix_path.dsv
+[1.623s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/feedback_loop_pkg/environment/path.sh
+[1.623s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/feedback_loop_pkg/environment/path.dsv
+[1.623s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/feedback_loop_pkg/local_setup.bash
+[1.623s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/feedback_loop_pkg/local_setup.sh
+[1.623s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/feedback_loop_pkg/local_setup.zsh
+[1.624s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/feedback_loop_pkg/local_setup.dsv
+[1.624s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/feedback_loop_pkg/package.dsv
+[1.624s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/ament_index/resource_index/packages/feedback_loop_pkg
+[1.624s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/feedback_loop_pkg/cmake/feedback_loop_pkgConfig.cmake
+[1.624s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/feedback_loop_pkg/cmake/feedback_loop_pkgConfig-version.cmake
+[1.624s] -- Installing: /home/cclab/00CClab/02RosThreat_1/ros2_ws/install/feedback_loop_pkg/share/feedback_loop_pkg/package.xml
+[1.626s] Invoked command in '/home/cclab/00CClab/02RosThreat_1/ros2_ws/build/feedback_loop_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/cclab/00CClab/02RosThreat_1/ros2_ws/build/feedback_loop_pkg

@@ -39,6 +39,9 @@ const (
 
 func main() {
 	binPath := flag.String("bin", "../ros2_ws/install/file_test_node/lib/file_test_node/file_reader_node", "ROS2 node executable path")
+	//flag.String()은 문자열 포인터(*string)를 반환.
+	// binPath의 타입은 *string이고 실제 문자열을 얻으려면 *binPath처럼 역참조(dereference)해야함.
+	//변수 앞의 *은 역참조 : 포인터가 가리키는 실제 값을 가져와라
 	flag.Parse()
 
 	stopper := make(chan os.Signal, 1)
@@ -68,7 +71,10 @@ func main() {
 		log.Fatal(err)
 	}
 
-	ex, err := link.OpenExecutable(*binPath) //uprobe를 붙일 실행 파일을 연다. link.OpenExecutable은 특정 ELF 실행 파일에 uprobe/uretprobe를 attach하기 위한 객체를 만듬
+	ex, err := link.OpenExecutable(*binPath)
+	//uprobe를 붙일 실행 파일을 연다. link.OpenExecutable은 특정 ELF 실행 파일에 uprobe/uretprobe를 attach하기 위한 객체를 만듬
+	//uprobe는 실행 파일의 특정 함수에 붙기 때문에 먼저 실행 파일을 열어야한다. OpenExecutable()은 파일을 열어 ex라는 객체를 만든다.
+	//후에 ㅣ,err := ex.Uprobe()처럼 사용
 	if err != nil {
 		log.Fatalf("opening executable %q: %s", *binPath, err)
 	}
@@ -82,64 +88,71 @@ func main() {
 		}
 	}()
 
-	attach := func(name string, prog *ebpf.Program, ret bool) {
-		var l link.Link
-		var err error
-		if ret {
-			l, err = ex.Uretprobe(name, prog, nil)
-		} else {
-			l, err = ex.Uprobe(name, prog, nil)
+	//attach라는 로컬 함수 정의. 반복되는 uprobe/uretprove attach 코드를 줄이기 위함.
+	attach := func(name string, prog *ebpf.Program, ret bool) { //attach할 함수 심볼 이름, 붙일 eBPF 프로그램, false면 함수 진입 uprobe, true면 함수 종료 uretporbe
+		var l link.Link //attach 결과로 만들어지는 link 객체를 담을 변수. 프로그램 종료시 Close()해서 detach해야 하는 것에 주의
+		var err error   //attach 과정에서 발생할 수 있는 에러를 담는 변수
+		if ret {        //ret 값이 true인지 확인. true면 함수가 끝나는 시점에 붙이는 uretprobe 사용
+			l, err = ex.Uretprobe(name, prog, nil) //지정한 실행 파일 `ex` 안의 `name` 함수에 uretprobe를 붙임. 해당 함수가 return될 때 `prog` eBPF 프로그램이 실행
+		} else { // ret 값이 false. 함수 진입 시점에 붙이는 일반 uprobe 사용
+			l, err = ex.Uprobe(name, prog, nil) //지정한 실행 파일 `ex` 안의 name 함수에 uprobe를 붙임. 해당 함수가 호출되어 들어갈 때 `prog` eBPF 프로그램이 실행
 		}
 		if err != nil {
 			log.Fatalf("attaching %s: %s", name, err)
 		}
-		links = append(links, l)
+		links = append(links, l) //성공적으로 attach된 link를 links 슬라이스에 저장
 	}
 
+	//위의 attach 실제 호출부
 	attach(readUserSym, objs.TraceReadUserEnter, false)
+	//TraceReadUserEnter는 bpf2go가 자동 생성한 bpfObjects 구조체 안에 있는 eBPF 프로그램 객체
 	attach(readUserSym, objs.TraceReadUserExit, true)
 	attach(readFixedSym, objs.TraceReadFixedEnter, false)
 	attach(readFixedSym, objs.TraceReadFixedExit, true)
 
 	lsm, err := link.AttachLSM(link.LSMOptions{Program: objs.EnforceFileOpen})
+	//obj.EnforceFileOpen eBPF 프로그램을 LSM hook에 attach. monitoring.c의 lsm/file_open 프로그램을 커널의 파일 열기 경로에 붙이는 부분
+	//성공시 `lsm`은 나중에 detach/close할 link 객체가 됨
 	if err != nil {
 		log.Fatalf("attaching lsm/file_open: %s", err)
 	}
 	defer lsm.Close()
 
-	rd, err := ringbuf.NewReader(objs.Events)
+	rd, err := ringbuf.NewReader(objs.Events) //BPF map 중 `Events` ring buffer를 읽는 Go reader를 만듬. `events` map에 이벤트를 쓰면 Go 쪽에서는 rd.Read()로 받음
 	if err != nil {
 		log.Fatalf("opening ringbuf reader: %s", err)
 	}
 	defer rd.Close()
 
-	go func() {
+	go func() { //별도 goroutine을 실행. `Ctrl+C`나 SIGTERM이 오면 stopper 채널에 신호가 들어오고, rd.Close() 호출.
 		<-stopper
 		_ = rd.Close()
 	}()
 
-	log.Printf("attached uprobes: user=%q fixed=%q", readUserSym, readFixedSym)
-	log.Printf("waiting for file_open events from %s", *binPath)
+	log.Printf("attached uprobes: user=%q fixed=%q", readUserSym, readFixedSym) // 지정된 ROS2 실행 파일에서 발생하는 파일 열기 이벤트를 기다린다는 로그.
+	log.Printf("waiting for file_open events from %s", *binPath)                //binPath는 포인터이므로 *binPath(역참조)로 실제 문자열 값을 꺼냄
 
-	var event bpfEvent
-	for {
-		record, err := rd.Read()
+	var event bpfEvent //BPF에서 보낸 이벤트 데이터를 담을 Go 구조체 변수. `bpfEvent`는 bpf2go가 C의 struct event를 바탕으로 생성한 타입
+	for {              //무한 루프 시작. 프로그램이 종료 신호를 받을 때까지 ring buffer 이벤트를 계속 읽음.
+		record, err := rd.Read() //ring buffer에서 이벤트 하나를 읽음. 이벤트가 없으면 보통 여기서 blocking 상태로 대기.
 		if err != nil {
 			if errors.Is(err, ringbuf.ErrClosed) {
+				//읽기 중 에러 처리. ringbuf.ErrClosed면 위 goroutine에서 rd.Close()가 호출된 상황(종료 신호를 받음)이므로 로그를 찍고 main()을 끝냄.
 				log.Println("received signal, exiting")
 				return
 			}
-			log.Printf("reading ringbuf: %s", err)
+			log.Printf("reading ringbuf: %s", err) //다른 에러면 로그만 찍고 루프를 계속 돌림.
 			continue
 		}
 
 		if err := binary.Read(bytes.NewBuffer(record.RawSample), binary.LittleEndian, &event); err != nil {
+			//BPF에서 넘어온 raw byte 데이터를 bpfEvent 구조체로 해석. BPF/C 구조체 메모리 레이아웃을 Go 구조체로 읽는 부분.
 			log.Printf("decoding event: %s", err)
 			continue
 		}
 
-		action := "UNKNOWN"
-		if event.Action == actionAllow {
+		action := "UNKNOWN"              //기본 action 문자열을 UNKNOWN으로 둠. 아래 조건에 맞는 값이 오지 않으면 그대로 UNKNOWN으로 출력
+		if event.Action == actionAllow { //BPF 이벤트의 action 값이 1이면 허용 이벤트로 해석
 			action = "ALLOW"
 		} else if event.Action == actionDeny {
 			action = "DENY"
